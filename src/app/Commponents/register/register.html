@@ -1,0 +1,121 @@
+<div class="min-h-screen grid grid-cols-1 md:grid-cols-2">
+
+  <!-- LEFT SIDE / INFO -->
+  <div class="hidden md:flex flex-col justify-center px-16 bg-gradient-to-br from-indigo-600 via-blue-600 to-purple-600 text-white">
+    <h1 class="text-5xl font-extrabold mb-6 tracking-wide">
+      Chat<span class="text-yellow-300">App</span>
+    </h1>
+    <p class="text-lg text-blue-100 leading-relaxed max-w-md">
+      Connect instantly with people you care about.
+    </p>
+    <ul class="mt-8 space-y-3 text-blue-100">
+      <li>✔ Real-time messaging</li>
+      <li>✔ Secure & private chats</li>
+    </ul>
+  </div>
+
+  <!-- RIGHT SIDE / FORM -->
+  <div class="flex items-center justify-center bg-gradient-to-br from-indigo-100 via-blue-100 to-purple-100 p-6">
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()"
+          class="w-full max-w-md p-10 space-y-4 bg-white/60 backdrop-blur-xl border border-white/30 rounded-3xl shadow-2xl">
+
+      <!-- TITLE -->
+      <div class="text-center">
+        <h2 class="text-3xl font-extrabold text-gray-800">Create Account</h2>
+      </div>
+
+      <!-- API / SERVER ERRORS -->
+      <div *ngIf="userErrorMsgs.length > 0" 
+           class="bg-red-100/80 border border-red-200 text-red-700 text-sm px-4 py-2 rounded-xl">
+        <ul class="list-disc list-inside">
+          <li *ngFor="let msg of userErrorMsgs">{{ msg }}</li>
+        </ul>
+      </div>
+
+      <!-- NAME -->
+      <div class="space-y-1">
+        <label class="text-sm font-medium text-gray-700">Name</label>
+        <input type="text" formControlName="name"
+               class="w-full px-4 py-2 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-400 outline-none"
+               placeholder="Full name">
+        <p *ngIf="(isSubmitted || name?.touched) && name?.invalid" class="text-xs text-red-600">
+          Name is required (min 3 chars)
+        </p>
+      </div>
+
+      <!-- EMAIL -->
+      <div class="space-y-1">
+        <label class="text-sm font-medium text-gray-700">Email</label>
+        <input type="email" formControlName="email"
+               class="w-full px-4 py-2 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-400 outline-none"
+               placeholder="email@example.com">
+        <p *ngIf="(isSubmitted || email?.touched) && email?.invalid" class="text-xs text-red-600">
+          Enter a valid email address
+        </p>
+      </div>
+
+      <!-- PHONE NUMBER -->
+      <div class="space-y-1">
+        <label class="text-sm font-medium text-gray-700">Phone Number</label>
+        <input type="text" formControlName="phonenumber"
+               class="w-full px-4 py-2 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-400 outline-none"
+               placeholder="Ex: +201208784207">
+        <p *ngIf="(isSubmitted || phonenumber?.touched) && phonenumber?.invalid" class="text-xs text-red-600">
+          Enter a valid Egyptian phone number
+        </p>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="space-y-1">
+        <label class="text-sm font-medium text-gray-700">Password</label>
+        <input type="password" formControlName="password"
+               class="w-full px-4 py-2 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-400 outline-none"
+               placeholder="••••••••">
+        <p *ngIf="(isSubmitted || password?.touched) && password?.invalid" class="text-xs text-red-600">
+          Password is required (min 6 chars)
+        </p>
+      </div>
+
+      <!-- PROFILE PICTURE -->
+      <div class="space-y-1">
+        <label class="text-sm font-medium text-gray-700">Profile Picture</label>
+        <input type="file" (change)="onFileSelected($event)" accept="image/*"
+               class="w-full text-sm text-gray-500
+                      file:mr-4 file:py-2 file:px-4 file:rounded-full
+                      file:border-0 file:text-sm file:font-semibold
+                      file:bg-indigo-50 file:text-indigo-700
+                      hover:file:bg-indigo-100">
+        <p *ngIf="isSubmitted && !selectedFile" class="text-xs text-red-600">
+          Profile image is required
+        </p>
+      </div>
+
+      <!-- BIO -->
+      <div class="space-y-1">
+        <label class="text-sm font-medium text-gray-700">Bio</label>
+        <textarea formControlName="bio" rows="2"
+                  class="w-full px-4 py-2 rounded-xl border border-gray-300 outline-none"
+                  placeholder="Tell us about yourself"></textarea>
+        <p *ngIf="(isSubmitted || bio?.touched) && bio?.invalid" class="text-xs text-red-600">
+          Bio is required
+        </p>
+      </div>
+
+      <!-- SUBMIT BUTTON -->
+      <button type="submit" [disabled]="isSubmitting"
+              class="w-full py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-indigo-500 to-purple-500
+                     hover:shadow-lg disabled:opacity-50 transition-all">
+        {{ isSubmitting ? 'Registering...' : 'Register' }}
+      </button>
+
+      <!-- LOGIN LINK -->
+      <div class="text-center pt-2">
+        <p class="text-sm text-gray-600">
+          Already have an account? 
+          <a routerLink="/login" class="text-indigo-600 font-bold">Login</a>
+        </p>
+      </div>
+
+    </form>
+  </div>
+</div>
