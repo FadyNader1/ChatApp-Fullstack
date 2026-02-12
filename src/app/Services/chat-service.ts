@@ -23,7 +23,7 @@ export class ChatService {
   // SelectedGroup → مش موجود
   // MembersInGroup → مش موجود
 
-  hubUrl = 'https://localhost:7073/'; 
+  hubUrl = 'https://my-chatapp.runasp.net/'; 
   private hubConnection?: HubConnection;
 
   // الخزان اللي بيشيل الرسائل (خاص + بث)

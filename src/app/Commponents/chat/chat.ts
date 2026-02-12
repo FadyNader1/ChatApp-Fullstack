@@ -4,6 +4,7 @@ import { ChatSpace } from '../chat-space/chat-space';
 import { NgClass, NgIf } from '@angular/common';
 import { ChatService } from '../../Services/chat-service';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../Services/auth-service';
 
 @Component({
   selector: 'app-chat',
@@ -16,7 +17,9 @@ export class Chat implements AfterViewInit {
 
   isSidebarOpen = true;   
 
-  constructor(public chatService: ChatService) {}
+  constructor(public chatService: ChatService,private auth:AuthService) {
+    console.log(this.auth.CurrentUserId.value);
+  }
 
   ngAfterViewInit(): void {
     this.chatService.UserSelected.subscribe(user => {

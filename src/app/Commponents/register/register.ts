@@ -30,10 +30,11 @@ export class Register implements OnInit {
       bio: ['', [Validators.required]],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
-      phonenumber: ['', [
-        Validators.required,
-        Validators.pattern(/^(?:\+?2)?01[0125][0-9]{8}$/) // رقم موبيل مصر
-      ]]
+    phonenumber: ['', [
+  Validators.required,
+  Validators.pattern(/^\+[1-9]\d{1,14}$/)
+]]
+
     });
   }
 
@@ -52,6 +53,7 @@ export class Register implements OnInit {
 
   // ================== FORM SUBMIT ==================
   onSubmit(): void {
+    console.log(this.registerForm.value);
     this.isSubmitted = true;
     this.userErrorMsgs = [];
 
@@ -63,14 +65,15 @@ export class Register implements OnInit {
 
     this.isSubmitting = true;
 
-    // Build FormData for API
-    const formData = new FormData();
-    formData.append('ImageUrl', this.selectedFile, this.selectedFile.name);
-    formData.append('ImageBanner', ''); // optional
+   const formData = new FormData();
 
-    const params = this.registerForm.value;
+Object.entries(this.registerForm.value).forEach(([key, value]) => {
+  formData.append(key, value as string);
+});
 
-    this.auth.Register(params, formData).subscribe({
+formData.append('ImageUrl', this.selectedFile!, this.selectedFile!.name);
+
+    this.auth.Register(formData).subscribe({
       next: () => this.router.navigate(['/login']),
       error: (err) => {
         this.isSubmitting = false;

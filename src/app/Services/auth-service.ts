@@ -23,8 +23,9 @@ export class AuthService {
 
 
   }
+   mainUrl:string="https://my-chatapp.runasp.net/api/Auth/";
 
-   mainUrl:string="https://localhost:7073/api/Auth/";
+   //mainUrl:string="https://localhost:7073/api/Auth/";
 
   //getAllUsers
   GetAllUsers(SearchValue?:string):Observable<ICurrentUserResponse[]>{
@@ -34,15 +35,19 @@ params = params.append('SearchName', SearchValue ?? '');
     return this.http.get<ICurrentUserResponse[]>(this.mainUrl+`get-all-users`,{params});
   }
 
- Register(params: any, formData: FormData): Observable<any> {
-  // بناء الـ URL مع الـ Query Parameters
-  const url = `${this.mainUrl}register?Name=${params.name}&Bio=${params.bio}&Email=${params.email}&Password=${params.password}&PhoneNumber=${params.phonenumber}`;
-  return this.http.post(url, formData); 
+Register(formData: FormData): Observable<any> {
+  return this.http.post(`${this.mainUrl}register`, formData);
 }
 
   //login
   Login(user:LoginDto):Observable<IUserResponse>{
-    return this.http.post<IUserResponse>(this.mainUrl+`login`,user);
+    return this.http.post<IUserResponse>(this.mainUrl+`login`,user).pipe(
+      tap((res)=>{
+        localStorage.setItem('token',res.jwtToken);
+        this.UserIsLogin.next(true);
+        this.CurrentUserId.next(res.id ?? '');
+      })
+    )
    
   }
 
